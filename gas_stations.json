@@ -1,0 +1,20 @@
+[
+    {
+        "y": 2661.745,
+        "z": 37.89,
+        "x": 1205.446
+    },
+    {
+        "blipScale": 0.7,
+        "blipSprite": 361,
+        "name": "maritn",
+        "priceMultiplier": 1,
+        "coords": {
+            "y": 294.193,
+            "z": 103.19,
+            "x": 619.122
+        },
+        "blipColor": 1,
+        "id": "station_1788783738_363"
+    }
+]

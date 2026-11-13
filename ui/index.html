@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.3.js" integrity="sha256-nQLuAZGRRcILA+6dMBOvcRh5Pe310sBpanc6+QBmyVM=" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ca219d6f72.js" crossorigin="anonymous"></script>
+    
+    <!-- 100% Local Leaflet JS & CSS inside zyra_fuel -->
+    <link rel="stylesheet" href="./leaflet.css" />
+    <script src="./leaflet.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="./style.css" rel="stylesheet">
+    <title>Zyra Fuel System Terminal</title>
+</head>
+<body>
+    <!-- Player Refuel Widescreen Dashboard Terminal -->
+    <div class="fuel-container" style="display: none;">
+        <!-- Top Terminal Bar -->
+        <div class="fuel-topbar">
+            <div class="topbar-left">
+                <div class="header-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="header-fuel-svg">
+                        <line x1="3" x2="15" y1="22" y2="22"/>
+                        <line x1="4" x2="14" y1="9" y2="9"/>
+                        <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+                        <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>SURTIDOR DE COMBUSTIBLE</h1>
+                    <span>ZYRA FUEL SYSTEM TERMINAL</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="terminal-close-btn" id="closeFuelPanelBtn" title="Cerrar (ESC)">ESC</button>
+            </div>
+        </div>
+
+        <!-- Main Terminal Body -->
+        <div class="fuel-terminal-body">
+            <!-- Mode Selector Tabs -->
+            <div class="tab-container">
+                <button class="tab-btn active" id="tabVehicle">
+                    <i class="fa-solid fa-car"></i> REPOSTAR VEHÍCULO
+                </button>
+                <button class="tab-btn" id="tabJerry">
+                    <i class="fa-solid fa-jar"></i> COMPRAR BIDÓN DE GASOLINA
+                </button>
+            </div>
+
+            <!-- Mode 1: Vehicle Refuel Widescreen Grid -->
+            <div id="modeVehicle" class="mode-section">
+                <div class="terminal-grid">
+                    <!-- Left Column: Live Gauge & Info -->
+                    <div class="terminal-left-panel">
+                        <div class="gauge-display-box">
+                            <div class="gauge-bar-bg">
+                                <div class="depotProgbar"></div>
+                                <div class="newProgbar"></div>
+                            </div>
+                            <div class="gauge-text-side">
+                                <span class="gauge-title">NIVEL DE TANQUE</span>
+                                <h2 id="currentFuelPercent">0%</h2>
+                                <span class="gauge-sub">CAPACIDAD: 100L</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Controls, Payment & Checkout -->
+                    <div class="terminal-right-panel">
+                        <div class="controls-card">
+                            <label class="input-label">CANTIDAD EN LITROS</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="name" value="0" min="0" max="100">
+                                <span class="unit-tag">L</span>
+                            </div>
+
+                            <!-- Quick Presets -->
+                            <div class="preset-buttons">
+                                <button class="btn-preset" data-amount="25">25L</button>
+                                <button class="btn-preset" data-amount="50">50L</button>
+                                <button class="btn-preset" data-amount="75">75L</button>
+                                <button class="btn-preset" data-amount="100">MAX</button>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method Selector -->
+                        <div class="payment-method-container">
+                            <label class="input-label">MÉTODO DE PAGO</label>
+                            <div class="payment-selector">
+                                <button class="pay-btn active" id="payCash" data-type="cash">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="35" stroke-linecap="round" stroke-linejoin="round" class="pay-svg-icon cash-svg-icon">
+                                        <g class="bag">
+                                            <path d="M 561.64 1018.00 C541.03,1019.15 482.25,1019.09 461.00,1017.88 C428.17,1016.02 384.57,1010.43 359.50,1004.88 C276.24,986.43 221.60,959.81 176.15,915.53 C130.14,870.72 104.87,814.62 98.92,744.08 C97.58,728.12 98.21,685.69 99.98,673.00 C100.56,668.88 101.74,660.33 102.61,654.00 C112.42,582.33 148.13,492.03 190.38,432.09 C218.55,392.11 255.44,354.21 296.61,322.93 C307.25,314.85 311.79,313.00 321.00,313.00 C329.04,313.00 333.32,314.38 342.31,319.88 C359.36,330.32 385.72,341.87 407.76,348.57 C432.77,356.17 453.66,360.10 482.00,362.55 C553.43,368.72 624.89,353.61 682.14,320.22 C693.80,313.42 696.44,312.53 705.00,312.57 C714.85,312.61 718.38,314.30 734.00,326.45 C797.73,376.03 845.64,435.94 877.67,506.14 C903.33,562.37 919.23,617.23 925.67,671.74 C928.13,692.55 928.10,740.24 925.61,758.50 C921.88,785.96 914.99,811.78 905.35,834.43 C891.92,866.01 874.02,892.03 848.86,916.54 C835.25,929.80 824.91,938.14 809.00,948.70 C748.01,989.18 666.12,1012.12 561.64,1018.00 ZM 536.19 826.97 C540.81,825.68 545.00,820.86 545.00,816.82 C545.00,812.50 547.56,807.69 550.92,805.71 C553.43,804.22 557.01,804.00 578.26,804.00 C615.47,804.00 633.30,802.14 651.41,796.38 C673.82,789.25 686.65,776.74 691.55,757.22 C692.87,752.00 693.07,745.89 692.76,721.22 C692.35,689.59 691.82,685.50 686.70,675.01 C681.23,663.80 665.70,653.24 646.15,647.43 C641.39,646.02 631.88,643.14 625.00,641.03 C606.42,635.34 582.75,628.19 572.00,625.02 C547.05,617.65 508.45,605.77 504.70,604.29 C498.82,601.98 493.27,598.38 492.04,596.08 C491.47,595.01 491.00,592.36 491.00,590.20 C491.00,582.30 497.66,577.84 509.50,577.82 C522.74,577.81 528.73,582.58 530.47,594.50 C530.87,597.25 531.71,599.83 532.35,600.23 C532.98,600.64 563.97,600.98 601.21,600.98 C666.27,601.00 669.13,600.92 674.21,599.02 C681.74,596.20 686.42,591.92 690.06,584.53 C693.16,578.23 693.20,577.94 692.85,565.76 C692.51,553.79 692.38,553.15 688.72,545.75 C683.93,536.06 676.81,529.50 664.50,523.44 C645.31,513.99 626.50,511.02 585.20,510.94 C565.67,510.91 555.41,510.51 553.09,509.69 C548.74,508.17 546.24,504.73 545.14,498.78 C544.01,492.65 541.66,489.17 537.45,487.42 C532.52,485.36 487.43,485.38 482.49,487.44 C478.47,489.12 475.01,494.22 475.00,498.50 C474.99,502.15 471.94,507.40 468.80,509.17 C467.11,510.13 457.40,510.64 432.00,511.12 C406.48,511.60 395.22,512.20 388.74,513.42 C358.34,519.14 340.06,529.78 331.91,546.50 L 328.50 553.50 L 328.19 578.78 C327.93,599.97 328.14,604.97 329.53,609.74 C335.16,629.13 346.66,638.38 379.50,649.96 C384.45,651.71 390.75,653.74 393.50,654.47 C396.25,655.20 408.85,658.81 421.50,662.49 C449.39,670.59 469.49,676.41 494.00,683.46 C524.12,692.13 528.85,695.08 531.01,706.53 C531.93,711.45 531.93,714.46 531.00,719.97 C529.70,727.74 527.09,731.84 521.63,734.73 C517.07,737.14 505.64,737.00 500.56,734.46 C494.61,731.49 493.04,728.63 492.03,718.81 C490.65,705.44 486.14,698.82 476.50,696.04 C473.62,695.21 455.29,694.97 411.00,695.19 L 349.50 695.50 L 344.64 697.89 C338.22,701.06 333.29,706.13 330.30,712.66 C327.92,717.87 327.87,718.49 328.18,739.30 L 328.50 760.61 L 332.27 768.24 C342.28,788.48 366.04,799.76 405.50,802.99 C412.10,803.53 428.38,803.98 441.68,803.98 C454.99,803.99 467.02,804.44 468.43,804.98 C471.68,806.21 474.99,811.57 475.00,815.60 C475.00,819.92 478.87,825.26 483.03,826.69 C487.42,828.20 530.93,828.43 536.19,826.97 ZM 538.50 289.97 C496.13,293.54 448.71,287.35 418.42,274.29 C400.92,266.74 395.55,263.15 374.23,244.71 C335.15,210.90 308.78,179.14 298.10,153.00 C294.86,145.06 294.63,143.75 294.57,133.00 C294.51,122.90 294.78,120.98 296.76,117.28 C300.36,110.53 304.53,106.44 318.44,96.01 C343.30,77.37 350.32,70.84 389.50,29.94 C408.14,10.48 415.56,6.96 439.53,6.23 C452.01,5.85 456.43,6.13 465.56,7.87 C476.52,9.97 479.33,10.84 509.50,21.49 C533.06,29.80 540.92,31.28 562.00,31.37 C573.44,31.41 582.10,30.94 587.00,29.99 C597.54,27.96 620.67,28.11 628.72,30.27 C635.91,32.20 646.41,37.33 653.28,42.26 C655.91,44.15 665.14,52.63 673.79,61.10 C693.45,80.36 701.04,86.89 714.89,96.47 C726.70,104.63 730.32,108.22 733.07,114.50 C744.54,140.60 718.47,183.79 657.88,239.05 C629.95,264.53 617.87,271.89 589.75,280.53 C576.65,284.56 554.66,288.61 538.50,289.97 Z" fill="currentColor"/>
+                                        </g>
+                                    </svg>
+                                    EFECTIVO
+                                </button>
+                                <button class="pay-btn" id="payBank" data-type="bank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="pay-svg-icon wallet-svg-icon">
+                                        <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" class="wallet-body"/>
+                                        <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" class="flap"/>
+                                    </svg>
+                                    BANCO
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Summary & Action Row -->
+                        <div class="action-summary-row">
+                            <div class="price-box">
+                                <span class="price-label">TOTAL A PAGAR</span>
+                                <h2 id="toPay">0$</h2>
+                            </div>
+                            <button class="action-btn" id="btnBuyVehicle">
+                                <i class="fa-solid fa-bolt"></i> REPOSTAR AHORA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode 2: Jerry Can Purchase Widescreen Grid -->
+            <div id="modeJerry" class="mode-section" style="display: none;">
+                <div class="terminal-grid">
+                    <!-- Left Column: Jerry Can Graphic & Detail -->
+                    <div class="terminal-left-panel">
+                        <div class="jerry-graphic-box">
+                            <div class="jerry-icon-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="3" x2="15" y1="22" y2="22"/>
+                                    <line x1="4" x2="14" y1="9" y2="9"/>
+                                    <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+                                    <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+                                </svg>
+                            </div>
+                            <h3>BIDÓN DE GASOLINA</h3>
+                            <p>Contiene 4.500L de combustible para emergencias en carretera.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Price, Payment & Action -->
+                    <div class="terminal-right-panel">
+                        <div class="jerry-price-card">
+                            <span class="price-label">PRECIO DEL BIDÓN</span>
+                            <h2 id="jerryPrice">$100</h2>
+                        </div>
+
+                        <!-- Payment Method Selector for Jerry Can -->
+                        <div class="payment-method-container">
+                            <label class="input-label">MÉTODO DE PAGO</label>
+                            <div class="payment-selector">
+                                <button class="pay-btn pay-jerry-btn active" id="payJerryCash" data-type="cash">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 1024 1024" fill="none" stroke="currentColor" stroke-width="35" stroke-linecap="round" stroke-linejoin="round" class="pay-svg-icon cash-svg-icon">
+                                        <g class="bag">
+                                            <path d="M 561.64 1018.00 C541.03,1019.15 482.25,1019.09 461.00,1017.88 C428.17,1016.02 384.57,1010.43 359.50,1004.88 C276.24,986.43 221.60,959.81 176.15,915.53 C130.14,870.72 104.87,814.62 98.92,744.08 C97.58,728.12 98.21,685.69 99.98,673.00 C100.56,668.88 101.74,660.33 102.61,654.00 C112.42,582.33 148.13,492.03 190.38,432.09 C218.55,392.11 255.44,354.21 296.61,322.93 C307.25,314.85 311.79,313.00 321.00,313.00 C329.04,313.00 333.32,314.38 342.31,319.88 C359.36,330.32 385.72,341.87 407.76,348.57 C432.77,356.17 453.66,360.10 482.00,362.55 C553.43,368.72 624.89,353.61 682.14,320.22 C693.80,313.42 696.44,312.53 705.00,312.57 C714.85,312.61 718.38,314.30 734.00,326.45 C797.73,376.03 845.64,435.94 877.67,506.14 C903.33,562.37 919.23,617.23 925.67,671.74 C928.13,692.55 928.10,740.24 925.61,758.50 C921.88,785.96 914.99,811.78 905.35,834.43 C891.92,866.01 874.02,892.03 848.86,916.54 C835.25,929.80 824.91,938.14 809.00,948.70 C748.01,989.18 666.12,1012.12 561.64,1018.00 ZM 536.19 826.97 C540.81,825.68 545.00,820.86 545.00,816.82 C545.00,812.50 547.56,807.69 550.92,805.71 C553.43,804.22 557.01,804.00 578.26,804.00 C615.47,804.00 633.30,802.14 651.41,796.38 C673.82,789.25 686.65,776.74 691.55,757.22 C692.87,752.00 693.07,745.89 692.76,721.22 C692.35,689.59 691.82,685.50 686.70,675.01 C681.23,663.80 665.70,653.24 646.15,647.43 C641.39,646.02 631.88,643.14 625.00,641.03 C606.42,635.34 582.75,628.19 572.00,625.02 C547.05,617.65 508.45,605.77 504.70,604.29 C498.82,601.98 493.27,598.38 492.04,596.08 C491.47,595.01 491.00,592.36 491.00,590.20 C491.00,582.30 497.66,577.84 509.50,577.82 C522.74,577.81 528.73,582.58 530.47,594.50 C530.87,597.25 531.71,599.83 532.35,600.23 C532.98,600.64 563.97,600.98 601.21,600.98 C666.27,601.00 669.13,600.92 674.21,599.02 C681.74,596.20 686.42,591.92 690.06,584.53 C693.16,578.23 693.20,577.94 692.85,565.76 C692.51,553.79 692.38,553.15 688.72,545.75 C683.93,536.06 676.81,529.50 664.50,523.44 C645.31,513.99 626.50,511.02 585.20,510.94 C565.67,510.91 555.41,510.51 553.09,509.69 C548.74,508.17 546.24,504.73 545.14,498.78 C544.01,492.65 541.66,489.17 537.45,487.42 C532.52,485.36 487.43,485.38 482.49,487.44 C478.47,489.12 475.01,494.22 475.00,498.50 C474.99,502.15 471.94,507.40 468.80,509.17 C467.11,510.13 457.40,510.64 432.00,511.12 C406.48,511.60 395.22,512.20 388.74,513.42 C358.34,519.14 340.06,529.78 331.91,546.50 L 328.50 553.50 L 328.19 578.78 C327.93,599.97 328.14,604.97 329.53,609.74 C335.16,629.13 346.66,638.38 379.50,649.96 C384.45,651.71 390.75,653.74 393.50,654.47 C396.25,655.20 408.85,658.81 421.50,662.49 C449.39,670.59 469.49,676.41 494.00,683.46 C524.12,692.13 528.85,695.08 531.01,706.53 C531.93,711.45 531.93,714.46 531.00,719.97 C529.70,727.74 527.09,731.84 521.63,734.73 C517.07,737.14 505.64,737.00 500.56,734.46 C494.61,731.49 493.04,728.63 492.03,718.81 C490.65,705.44 486.14,698.82 476.50,696.04 C473.62,695.21 455.29,694.97 411.00,695.19 L 349.50 695.50 L 344.64 697.89 C338.22,701.06 333.29,706.13 330.30,712.66 C327.92,717.87 327.87,718.49 328.18,739.30 L 328.50 760.61 L 332.27 768.24 C342.28,788.48 366.04,799.76 405.50,802.99 C412.10,803.53 428.38,803.98 441.68,803.98 C454.99,803.99 467.02,804.44 468.43,804.98 C471.68,806.21 474.99,811.57 475.00,815.60 C475.00,819.92 478.87,825.26 483.03,826.69 C487.42,828.20 530.93,828.43 536.19,826.97 ZM 538.50 289.97 C496.13,293.54 448.71,287.35 418.42,274.29 C400.92,266.74 395.55,263.15 374.23,244.71 C335.15,210.90 308.78,179.14 298.10,153.00 C294.86,145.06 294.63,143.75 294.57,133.00 C294.51,122.90 294.78,120.98 296.76,117.28 C300.36,110.53 304.53,106.44 318.44,96.01 C343.30,77.37 350.32,70.84 389.50,29.94 C408.14,10.48 415.56,6.96 439.53,6.23 C452.01,5.85 456.43,6.13 465.56,7.87 C476.52,9.97 479.33,10.84 509.50,21.49 C533.06,29.80 540.92,31.28 562.00,31.37 C573.44,31.41 582.10,30.94 587.00,29.99 C597.54,27.96 620.67,28.11 628.72,30.27 C635.91,32.20 646.41,37.33 653.28,42.26 C655.91,44.15 665.14,52.63 673.79,61.10 C693.45,80.36 701.04,86.89 714.89,96.47 C726.70,104.63 730.32,108.22 733.07,114.50 C744.54,140.60 718.47,183.79 657.88,239.05 C629.95,264.53 617.87,271.89 589.75,280.53 C576.65,284.56 554.66,288.61 538.50,289.97 Z" fill="currentColor"/>
+                                        </g>
+                                    </svg>
+                                    EFECTIVO
+                                </button>
+                                <button class="pay-btn" id="payJerryBank" data-type="bank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="pay-svg-icon wallet-svg-icon">
+                                        <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" class="wallet-body"/>
+                                        <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" class="flap"/>
+                                    </svg>
+                                    BANCO
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="action-btn" id="btnBuyJerry">
+                            <i class="fa-solid fa-cart-shopping"></i> COMPRAR BIDÓN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Refuel Progress Bar (Photo 2 Aesthetic) -->
+    <div class="refuel-progress-overlay" style="display: none;">
+        <div class="refuel-progress-card">
+            <div class="refuel-progress-top">
+                <div class="progress-key-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" x2="15" y1="22" y2="22"/>
+                        <line x1="4" x2="14" y1="9" y2="9"/>
+                        <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+                        <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+                    </svg>
+                </div>
+                <span class="progress-title-text" id="refuelProgressLabel">REPOSTANDO GASOLINA</span>
+                <span class="progress-percent-text" id="refuelProgressPercent">0%</span>
+            </div>
+            <div class="refuel-progress-track">
+                <div class="refuel-progress-fill" id="refuelProgressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Management Dashboard Modal -->
+    <div class="admin-dashboard-overlay" style="display: none;">
+        <div class="admin-dashboard">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="mac-dots">
+                    <span class="dot dot-red" id="adminCloseDot"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="admin-title">GAS STATIONS MANAGEMENT</div>
+                <button class="admin-close-btn" id="adminCloseBtn" title="Cerrar Panel">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="logout-svg-icon">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                      <polyline points="16 17 21 12 16 7"/>
+                      <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Main Body -->
+            <div class="admin-body">
+                <!-- Left Sidebar -->
+                <div class="admin-sidebar">
+                    <div class="sidebar-section-title">OPTIONS</div>
+                    <div class="sidebar-options">
+                        <button class="sidebar-opt-btn active" id="optGasolineras">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="fuel-svg-icon">
+                              <line x1="3" x2="15" y1="22" y2="22"/>
+                              <line x1="4" x2="14" y1="9" y2="9"/>
+                              <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/>
+                              <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>
+                            </svg>
+                            GASOLINERAS
+                        </button>
+                        <button class="sidebar-opt-btn" id="optMapa">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="locate-svg-icon"><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><circle cx="12" cy="12" r="7"/></svg>
+                            MAPA
+                        </button>
+                    </div>
+
+                    <div class="sidebar-header mt-3">
+                        <span class="sidebar-section-title">GASOLINERAS</span>
+                        <button class="btn-add-station" id="btnAddStation" title="Añadir Gasolinera en mi posición">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="plus-svg-icon">
+                                <path class="plus-line-h" d="M5 12h14" />
+                                <path class="plus-line-v" d="M12 5v14" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- List of Stations -->
+                    <div class="stations-list" id="stationsList">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Right Content Area -->
+                <div class="admin-content">
+                    <!-- Map View (Leaflet Container) -->
+                    <div class="map-view" id="mapView" style="display: none;">
+                        <div id="map-container"></div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon"><i class="fa-solid fa-gas-pump"></i></div>
+                        <h3>NINGUNA GASOLINERA SELECCIONADA</h3>
+                        <p>Selecciona una gasolinera del panel izquierdo para editar o pulsa el botón + para añadir una nueva en tu posición actual.</p>
+                    </div>
+
+                    <!-- Station Form/Details -->
+                    <div class="station-editor" id="stationEditor" style="display: none;">
+                        <div class="editor-header">
+                            <h2 id="editorTitle">EDITAR GASOLINERA</h2>
+                            <span class="badge-id" id="editorIdBadge">ID: station_1</span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>NOMBRE DE LA GASOLINERA</label>
+                                <input type="text" id="inputStationName" placeholder="Ej: Gasolinera Legion Square">
+                            </div>
+
+                            <div class="form-group">
+                                <label>COORDENADA X</label>
+                                <input type="number" step="0.001" id="inputCoordX">
+                            </div>
+
+                            <div class="form-group">
+                                <label>COORDENADA Y</label>
+                                <input type="number" step="0.001" id="inputCoordY">
+                            </div>
+
+                            <div class="form-group">
+                                <label>COORDENADA Z</label>
+                                <input type="number" step="0.001" id="inputCoordZ">
+                            </div>
+
+                            <div class="form-group align-end">
+                                <button class="btn-secondary" id="btnUseMyCoords">
+                                    <i class="fa-solid fa-location-crosshairs"></i> USAR MI POSICIÓN
+                                </button>
+                            </div>
+
+                            <div class="form-group">
+                                <label>MULTIPLICADOR DE PRECIO ($/L)</label>
+                                <input type="number" step="0.1" id="inputPriceMult" value="1.0">
+                            </div>
+
+                            <div class="form-group">
+                                <label>ICONO DEL BLIP (SPRITE ID)</label>
+                                <input type="number" id="inputBlipSprite" value="361">
+                            </div>
+
+                            <div class="form-group">
+                                <label>COLOR DEL BLIP (COLOR ID)</label>
+                                <input type="number" id="inputBlipColor" value="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label>ESCALA DEL BLIP</label>
+                                <input type="number" step="0.1" id="inputBlipScale" value="0.7">
+                            </div>
+                        </div>
+
+                        <div class="editor-actions">
+                            <button class="btn-danger" id="btnDeleteStation">
+                                <i class="fa-solid fa-trash"></i> ELIMINAR
+                            </button>
+                            <button class="btn-info" id="btnTpStation">
+                                <i class="fa-solid fa-location-arrow"></i> TELETRANSPORTARSE
+                            </button>
+                            <button class="btn-success" id="btnSaveStation">
+                                <i class="fa-solid fa-floppy-disk"></i> GUARDAR CAMBIOS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
